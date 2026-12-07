@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FairYatra
 
-## Getting Started
+FairYatra is a mobile-first travel price transparency app. It helps people compare approved, recent prices for accommodation, local transport and food. The first database destination is Ooty, Tamil Nadu. It contains **no demonstration prices**; before there is enough approved data, the interface says so.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Next.js App Router, React and strict TypeScript
+- Tailwind CSS 4 and a small, local design system
+- Supabase PostgreSQL, Auth, private Storage and targeted Realtime
+- Zod request validation, Vitest unit tests and Playwright browser tests
+
+## Local setup
+
+Requirements: Node.js 24 LTS/current, npm, Git and Docker Desktop (or a Docker-compatible runtime) for Supabase local services.
+
+```powershell
+Copy-Item .env.example .env.local
+npm.cmd ci
+npx.cmd supabase start
+npx.cmd supabase db reset
+npm.cmd run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>. The current development machine did not have Docker installed, so `supabase start`, migration execution and database policy tests have not been run here. Without Supabase and environment variables, the site renders its empty-data states; submission, authentication and price checks remain disabled.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Supabase setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a Supabase project and choose its Mumbai region (`ap-south-1`) for the India-first audience.
+2. Copy the project URL and publishable key into `.env.local`; copy the secret key only to the server-only `SUPABASE_SECRET_KEY` entry.
+3. Link the repository with `npx.cmd supabase link --project-ref YOUR_PROJECT_REF`.
+4. Apply migrations and catalogue seeds with `npx.cmd supabase db push` (review migration changes first).
+5. Configure Auth redirect URLs to include `http://localhost:3000/auth/callback` and the deployed callback URL. Configure an email provider suitable for public sign-in before launch.
+6. Enable the private `receipts` bucket with its size and image MIME limits. The project configuration defines it as private.
+7. Add the first administrator only after signing in. In the Supabase SQL editor, replace the email with the account you own:
 
-## Learn More
+```sql
+insert into public.user_roles (user_id, role, granted_by)
+select id, 'admin', id from auth.users where email = 'YOUR_EMAIL'
+on conflict (user_id, role) do nothing;
+```
 
-To learn more about Next.js, take a look at the following resources:
+The website does not provide a way for users to grant themselves a role. The service-role/secret key must never use a `NEXT_PUBLIC_` name or be sent to the browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+See `.env.example`. Turnstile site/secret keys and the cron secret are required before accepting public reports or running scheduled refreshes. Use separate local, preview and production values. Never commit `.env.local`.
 
-## Deploy on Vercel
+## Checks
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```powershell
+npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd run test
+npx.cmd supabase test db
+npx.cmd playwright install chromium
+npm.cmd run test:e2e
+npm.cmd run build
+npm.cmd run audit
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [testing](docs/TESTING.md), [deployment](docs/DEPLOYMENT.md), [data model](docs/DATA-MODEL.md), [security](docs/SECURITY.md) and [performance](docs/PERFORMANCE.md).
+
+## Cost and launch notes
+
+The application code uses no paid API. Supabase Free is suitable for development but can pause inactive projects and does not include automatic database backups. Export data regularly and decide on backups and uptime before production. Vercel Hobby is limited to personal, non-commercial use; confirm that your use fits the current terms before using it for a public service. No account, paid plan, domain, or deployment has been created by this project.
+
+## Project structure
+
+```text
+src/app/              Next.js pages and Route Handlers
+src/components/       Reusable responsive interface and forms
+src/lib/               Database clients, validation, price logic, translations
+supabase/migrations/   Versioned PostgreSQL schema, RLS and functions
+supabase/seed.sql      Ooty and catalogue records only; no prices
+tests/                 Vitest and Playwright suites
+docs/                  Setup, data, testing, security and performance notes
+```

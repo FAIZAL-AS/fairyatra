@@ -1,0 +1,11 @@
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { SiteShell } from "@/components/site-shell";
+import { getLanguage, getMessages } from "@/lib/i18n";
+
+export default async function PrivacyPage({ searchParams }: { searchParams: Promise<{ lang?: string }> }) {
+  const language = getLanguage((await searchParams).lang); const t = getMessages(language);
+  return <SiteShell language={language}><section className="page-intro"><div className="page-intro-inner"><p className="section-kicker">FairYatra</p><h1>{t.privacyTitle}</h1><p>{t.privacyText}</p></div></section>
+    <section className="page-content"><Link className="back-link" href={`/?lang=${language}`}><ArrowLeft size={15} />{t.backHome}</Link><article className="content-panel"><h2>{language === "ta" ? "தகவல் பயன்பாடு" : "What we collect"}</h2><p>{language === "ta" ? "விலை அறிக்கைகளை மதிப்பாய்வு செய்ய கணக்கு அடையாளம், அறிக்கை விவரங்கள் மற்றும் விருப்ப ரசீது தேவைப்படலாம். தனிப்பட்ட தகவல்களை விலை வரம்பில் வெளியிட மாட்டோம்." : "A report may include an account identifier, the price details and an optional receipt so moderators can review it. Personal information is not published in price ranges."}</p><p>{language === "ta" ? "ரசீது புகைப்படங்கள் தனிப்பட்ட சேமிப்பில் வைக்கப்படும்; பொதுப் பக்கங்களில் காட்டப்படாது. மதிப்பாய்வு முடிந்து 30 நாட்களுக்குப் பிறகு அவை நீக்கப்படும்; கணக்கு நீக்கும்போது உடனடியாக அகற்றப்படும்." : "Receipt images stay in private storage and are never shown on public pages. They are deleted 30 days after moderation, or immediately when the account is deleted."}</p><p>{language === "ta" ? "கணக்கு நீக்கப்பட்டால் அறிக்கைகள் விலை வரம்பு சரியாக இருக்க அடையாளமின்றி வைக்கப்படலாம். பங்களிப்பாளர் இணைப்பு நீக்கப்பட்டு விலை வரம்புகள் மீண்டும் கணக்கிடப்படும்." : "If an account is deleted, its reports may remain in anonymized form to preserve accurate price ranges. The contributor link is removed and affected ranges are recalculated."}</p><p>{language === "ta" ? "அறிக்கையைப் பகிர்ந்த கணக்கை நீக்க அல்லது தரவு தொடர்பான கோரிக்கைகளுக்கு திட்ட நிர்வாகியைத் தொடர்பு கொள்ளவும். வெளியீட்டுக்கு முன் கண்காணிக்கப்படும் தொடர்பு முகவரியை அமைக்க வேண்டும்." : "For account deletion or other data requests, contact the project administrator. A monitored contact address must be set before public launch."}</p></article></section>
+  </SiteShell>;
+}
