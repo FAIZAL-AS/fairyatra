@@ -4,6 +4,8 @@ const messages = {
   en: {
     navExplore: "Explore", navCheck: "Check a price", navReport: "Share a price", navSignIn: "Sign in",
     searchPlaceholder: "Search stays, rides and local food", searchAction: "Search", searchLabel: "Search FairYatra", observedAsOf: "Reports through",
+    publishedPriceTitle: "Published prices from local providers", publishedPriceNote: "These are individual provider prices, not a typical Ooty average. Availability and final charges can change.",
+    sourceChecked: "Source page checked", sourceLabel: "Open source", referenceStarting: "Starting fare", referenceMenu: "Listed menu price",
     eyebrow: "A clearer way to travel", heroTitle: "Know what things should cost.",
     heroBody: "Recent, comparable local prices help you make confident choices across India.",
     checkPrice: "Check a quoted price", destination: "Destination", chooseDestination: "Choose a destination",
@@ -38,6 +40,8 @@ const messages = {
   ta: {
     navExplore: "ஆராய்க", navCheck: "விலையைச் சரிபார்க்க", navReport: "விலையைப் பகிர்க", navSignIn: "உள்நுழைக",
     searchPlaceholder: "தங்குமிடம், பயணம், உள்ளூர் உணவு தேடுக", searchAction: "தேடுக", searchLabel: "FairYatra-வில் தேடுக", observedAsOf: "அறிக்கைகள் வரையிலான தேதி",
+    publishedPriceTitle: "உள்ளூர் வழங்குநர்கள் வெளியிட்ட விலைகள்", publishedPriceNote: "இவை குறிப்பிட்ட வழங்குநரின் விலைகள்; ஊட்டியின் சராசரி விலை அல்ல. கிடைப்பும் இறுதிக் கட்டணமும் மாறலாம்.",
+    sourceChecked: "ஆதாரப் பக்கம் சரிபார்த்த நேரம்", sourceLabel: "ஆதாரத்தைத் திறக்கவும்", referenceStarting: "தொடக்கக் கட்டணம்", referenceMenu: "பட்டியலிட்ட உணவுப் பட்டியல் விலை",
     eyebrow: "தெளிவான பயணத் தகவல்", heroTitle: "எதற்கெவ்வளவு செலவாகும் என்பதை அறியுங்கள்.",
     heroBody: "இந்தியா முழுவதும் நம்பிக்கையுடன் தேர்வு செய்ய, சமீபத்திய ஒப்பிடத்தக்க உள்ளூர் விலைகள் உதவும்.",
     checkPrice: "கூறப்பட்ட விலையைச் சரிபார்க்க", destination: "இடம்", chooseDestination: "ஒரு இடத்தைத் தேர்ந்தெடுக்கவும்",

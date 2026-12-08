@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, BedDouble, Coffee, MapPin, Search, ShieldCheck, TrainFront } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
+import { PublishedPriceReferences } from "@/components/published-price-references";
 import { getPlaces, getSnapshots, readSelectedPlace } from "@/lib/catalog";
 import { getLanguage, getMessages } from "@/lib/i18n";
+import { getPublishedPriceReferences } from "@/lib/published-references";
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ lang?: string; place?: string; signedOut?: string; accountDeleted?: string }> }) {
   const params = await searchParams;
@@ -11,6 +13,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
   const selectedPlaceSlug = params.place ?? await readSelectedPlace();
   const [places, snapshots] = await Promise.all([getPlaces(), getSnapshots(selectedPlaceSlug)]);
   const chosenPlace = places.find((place) => place.slug === selectedPlaceSlug);
+  const referencePlace = selectedPlaceSlug ?? (places.length === 1 ? places[0].slug : undefined);
+  const publishedReferences = referencePlace ? await getPublishedPriceReferences(referencePlace) : [];
   const categories = [
     { slug: "stay", title: t.stay, text: language === "ta" ? "அறைகள், தங்கும் விடுதிகள், ஹோம்ஸ்டே" : "Rooms, hotels and homestays", icon: BedDouble, className: "category-sage" },
     { slug: "travel", title: t.travel, text: language === "ta" ? "ஆட்டோ, டாக்சி, உள்ளூர் பயணம்" : "Autos, taxis and local rides", icon: TrainFront, className: "category-cream" },
@@ -73,6 +77,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
         </article>)}</div> : <div className="empty-state"><div className="empty-symbol"><ShieldCheck size={23} /></div><div><h3>{t.noPrices}</h3><p>{t.noPricesBody}</p>{places.length === 0 && <small>{t.locationNotice}</small>}</div></div>}
       </div>
     </section>
+
+    <PublishedPriceReferences prices={publishedReferences} language={language} />
 
     <section className="method-section" id="methodology"><div className="method-inner">
       <div className="method-number">01 <span>/ 03</span></div><div><p className="section-kicker">{language === "ta" ? "வெளிப்படைத்தன்மையே அடித்தளம்" : "Trust is built into the method"}</p><h2>{t.howTitle}</h2><p>{t.howBody}</p></div><Link className="round-link" href={`/about?lang=${language}#methodology`} aria-label={t.methodology}><ArrowRight size={20} /></Link>

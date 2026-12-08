@@ -4,6 +4,8 @@ import { SiteShell } from "@/components/site-shell";
 import { getPlaces, getSnapshots, readSelectedPlace } from "@/lib/catalog";
 import { getLanguage, getMessages } from "@/lib/i18n";
 import { PriceRealtimeRefresh } from "@/components/price-realtime-refresh";
+import { PublishedPriceReferences } from "@/components/published-price-references";
+import { getPublishedPriceReferences } from "@/lib/published-references";
 
 export default async function ExplorePage({ searchParams }: { searchParams: Promise<{ lang?: string; place?: string; category?: string; q?: string }> }) {
   const params = await searchParams;
@@ -11,6 +13,8 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
   const selectedPlaceSlug = params.place ?? await readSelectedPlace();
   const [places, snapshots] = await Promise.all([getPlaces(), getSnapshots(selectedPlaceSlug, params.category, params.q)]);
   const place = places.find((entry) => entry.slug === selectedPlaceSlug);
+  const referencePlace = selectedPlaceSlug ?? (places.length === 1 ? places[0].slug : undefined);
+  const publishedReferences = referencePlace ? await getPublishedPriceReferences(referencePlace, params.category) : [];
   return <SiteShell language={language} places={places}>
     <section className="page-intro"><div className="page-intro-inner"><p className="section-kicker">{language === "ta" ? "வெளிப்படையான உள்ளூர் தகவல்" : "Local information, clearly compared"}</p><h1>{t.browseTitle}</h1><p>{place ? `${place.name} · ` : ""}{t.howBody}</p></div></section>
     <section className="page-content">
@@ -28,6 +32,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
         <div className="price-row-range"><span>₹{Number(row.p25).toLocaleString("en-IN")}</span><strong>₹{Number(row.p50).toLocaleString("en-IN")}</strong><span>₹{Number(row.p75).toLocaleString("en-IN")}</span></div>
         <small>{row.unique_contributors} {language === "ta" ? "பங்களிப்பாளர்கள்" : "contributors"}{row.last_observed_on && <> · {t.observedAsOf} {new Date(`${row.last_observed_on}T00:00:00`).toLocaleDateString(language === "ta" ? "ta-IN" : "en-IN", { dateStyle: "medium" })}</>}</small>
       </article>)}</div> : <div className="empty-state"><div className="empty-symbol"><ShieldCheck size={22} /></div><div><h3>{t.noPrices}</h3><p>{t.noPricesBody}</p>{places.length === 0 && <small>{t.catalogPending}</small>}</div></div>}
+      <PublishedPriceReferences prices={publishedReferences} language={language} />
     </section>
   </SiteShell>;
 }

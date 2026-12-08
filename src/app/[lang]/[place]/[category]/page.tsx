@@ -3,11 +3,14 @@ import { ArrowLeft, ArrowRight, ShieldCheck } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
 import { getPlaces, getSnapshots } from "@/lib/catalog";
 import { getLanguage, getMessages } from "@/lib/i18n";
+import { getPublishedPriceReferences } from "@/lib/published-references";
+import { PublishedPriceReferences } from "@/components/published-price-references";
 
 const validCategories = ["stay", "travel", "food"] as const;
 export default async function CategoryPage({ params }: { params: Promise<{ lang: string; place: string; category: string }> }) {
   const route = await params; const language = getLanguage(route.lang); const t = getMessages(language);
   const [places, rows] = await Promise.all([getPlaces(), getSnapshots(route.place, route.category)]);
+  const publishedReferences = await getPublishedPriceReferences(route.place, route.category);
   const place = places.find((entry) => entry.slug === route.place);
   const categoryTitle = route.category === "stay" ? t.stay : route.category === "travel" ? t.travel : route.category === "food" ? t.food : null;
   if (!place || !validCategories.includes(route.category as typeof validCategories[number]) || !categoryTitle) {
@@ -21,6 +24,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ lang:
         <div className="price-row-range"><span>₹{Number(row.p25).toLocaleString("en-IN")}</span><strong>₹{Number(row.p50).toLocaleString("en-IN")}</strong><span>₹{Number(row.p75).toLocaleString("en-IN")}</span></div>
         <small>{row.unique_contributors} {language === "ta" ? "பங்களிப்பாளர்கள்" : "contributors"}{row.last_observed_on && <> · {t.observedAsOf} {new Date(`${row.last_observed_on}T00:00:00`).toLocaleDateString(language === "ta" ? "ta-IN" : "en-IN", { dateStyle: "medium" })}</>}<ArrowRight size={13} /></small>
       </Link>)}</div> : <div className="empty-state"><span className="empty-symbol"><ShieldCheck size={20} /></span><div><h3>{t.noPrices}</h3><p>{t.noPricesBody}</p></div></div>}
+      <PublishedPriceReferences prices={publishedReferences} language={language} />
     </section>
   </SiteShell>;
 }
