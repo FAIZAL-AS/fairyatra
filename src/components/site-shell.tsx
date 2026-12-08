@@ -6,12 +6,13 @@ import type { Language } from "@/lib/i18n";
 import { getMessages } from "@/lib/i18n";
 import { readSelectedPlace } from "@/lib/catalog";
 
-export async function SiteShell({ language, places, children }: { language: Language; places?: Place[]; children: React.ReactNode }) {
+export async function SiteShell({ language, places, children, selectedPlaceSlug: selectedPlaceOverride }: { language: Language; places?: Place[]; children: React.ReactNode; selectedPlaceSlug?: string }) {
   const t = getMessages(language);
-  const selectedPlaceSlug = await readSelectedPlace();
+  const selectedPlaceSlug = selectedPlaceOverride ?? await readSelectedPlace();
   return <>
+    <a className="skip-link" href="#main-content">{t.skipToContent}</a>
     <SiteHeader language={language} places={places} selectedPlaceSlug={selectedPlaceSlug} />
-    <main>{children}</main>
+    <main id="main-content" tabIndex={-1}>{children}</main>
     <footer className="site-footer">
       <div className="footer-inner">
         <Link className="brand footer-brand" href={`/?lang=${language}`}><span className="brand-mark"><Compass size={18} /></span>FairYatra</Link>

@@ -11,16 +11,18 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
   const language = getLanguage(params.lang);
   const t = getMessages(language);
   const selectedPlaceSlug = params.place ?? await readSelectedPlace();
-  const [places, snapshots] = await Promise.all([getPlaces(), getSnapshots(selectedPlaceSlug)]);
-  const chosenPlace = places.find((place) => place.slug === selectedPlaceSlug);
-  const referencePlace = selectedPlaceSlug ?? (places.length === 1 ? places[0].slug : undefined);
+  const places = await getPlaces();
+  const activePlaceSlug = selectedPlaceSlug ?? (places.length === 1 ? places[0].slug : undefined);
+  const [snapshots] = await Promise.all([getSnapshots(activePlaceSlug)]);
+  const chosenPlace = places.find((place) => place.slug === activePlaceSlug);
+  const referencePlace = activePlaceSlug;
   const publishedReferences = referencePlace ? await getPublishedPriceReferences(referencePlace) : [];
   const categories = [
     { slug: "stay", title: t.stay, text: language === "ta" ? "அறைகள், தங்கும் விடுதிகள், ஹோம்ஸ்டே" : "Rooms, hotels and homestays", icon: BedDouble, className: "category-sage" },
     { slug: "travel", title: t.travel, text: language === "ta" ? "ஆட்டோ, டாக்சி, உள்ளூர் பயணம்" : "Autos, taxis and local rides", icon: TrainFront, className: "category-cream" },
     { slug: "food", title: t.food, text: language === "ta" ? "உணவு, பானம், உள்ளூர் சுவைகள்" : "Meals, drinks and local favourites", icon: Coffee, className: "category-rose" },
   ];
-  return <SiteShell language={language} places={places}>
+  return <SiteShell language={language} places={places} selectedPlaceSlug={activePlaceSlug}>
     <section className="hero-section">
       <div className="hero-inner">
         <div className="hero-copy">
@@ -36,7 +38,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
             <label className="sr-only" htmlFor="hero-search">{t.searchLabel}</label>
             <input id="hero-search" type="search" name="q" placeholder={t.searchPlaceholder} maxLength={80} />
             <input type="hidden" name="lang" value={language} />
-            {selectedPlaceSlug && <input type="hidden" name="place" value={selectedPlaceSlug} />}
+            {activePlaceSlug && <input type="hidden" name="place" value={activePlaceSlug} />}
             <button type="submit" aria-label={t.searchAction}><Search size={18} /></button>
           </form>
           <div className="hero-trust"><ShieldCheck size={17} /><span>{language === "ta" ? "மதிப்பாய்வு செய்யப்பட்ட அறிக்கைகள் · தெளிவான முறை" : "Reviewed reports · transparent methodology"}</span></div>

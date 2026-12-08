@@ -14,9 +14,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ lang:
   const place = places.find((entry) => entry.slug === route.place);
   const categoryTitle = route.category === "stay" ? t.stay : route.category === "travel" ? t.travel : route.category === "food" ? t.food : null;
   if (!place || !validCategories.includes(route.category as typeof validCategories[number]) || !categoryTitle) {
-    return <SiteShell language={language} places={places}><section className="page-content"><h1>{t.placeUnavailable}</h1><Link className="back-link" href={`/?lang=${language}`}>{t.backHome}</Link></section></SiteShell>;
+    return <SiteShell language={language} places={places} selectedPlaceSlug={route.place}><section className="page-content"><h1>{t.placeUnavailable}</h1><Link className="back-link" href={`/?lang=${language}`}>{t.backHome}</Link></section></SiteShell>;
   }
-  return <SiteShell language={language} places={places}>
+  return <SiteShell language={language} places={places} selectedPlaceSlug={route.place}>
     <section className="page-intro"><div className="page-intro-inner"><p className="section-kicker">{place.name} · FairYatra</p><h1>{categoryTitle}</h1><p>{t.howBody}</p></div></section>
     <section className="page-content"><Link className="back-link" href={`/explore?place=${place.slug}&category=${route.category}&lang=${language}`}><ArrowLeft size={15} />{t.browseTitle}</Link>
       {rows.length ? <div className="price-list">{rows.map((row) => <Link className="price-row price-row-link" href={`/${language}/${place.slug}/${route.category}/${row.item_slug}`} key={row.id}>

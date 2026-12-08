@@ -2,7 +2,7 @@ export type Language = "en" | "ta";
 
 const messages = {
   en: {
-    navExplore: "Explore", navCheck: "Check a price", navReport: "Share a price", navSignIn: "Sign in",
+    navExplore: "Explore", navCheck: "Check a price", navReport: "Share a price", navSignIn: "Sign in", skipToContent: "Skip to main content",
     searchPlaceholder: "Search stays, rides and local food", searchAction: "Search", searchLabel: "Search FairYatra", observedAsOf: "Reports through",
     publishedPriceTitle: "Published prices from local providers", publishedPriceNote: "These are individual provider prices, not a typical Ooty average. Availability and final charges can change.",
     sourceChecked: "Source page checked", sourceLabel: "Open source", referenceStarting: "Starting fare", referenceMenu: "Listed menu price",
@@ -38,7 +38,7 @@ const messages = {
     deleteAccountConfirm: "Type DELETE to confirm", deleteAccountButton: "Delete account permanently", accountDeleted: "Account removed.", signOut: "Sign out", signedOut: "You have been signed out.",
   },
   ta: {
-    navExplore: "ஆராய்க", navCheck: "விலையைச் சரிபார்க்க", navReport: "விலையைப் பகிர்க", navSignIn: "உள்நுழைக",
+    navExplore: "ஆராய்க", navCheck: "விலையைச் சரிபார்க்க", navReport: "விலையைப் பகிர்க", navSignIn: "உள்நுழைக", skipToContent: "முக்கிய உள்ளடக்கத்திற்குச் செல்க",
     searchPlaceholder: "தங்குமிடம், பயணம், உள்ளூர் உணவு தேடுக", searchAction: "தேடுக", searchLabel: "FairYatra-வில் தேடுக", observedAsOf: "அறிக்கைகள் வரையிலான தேதி",
     publishedPriceTitle: "உள்ளூர் வழங்குநர்கள் வெளியிட்ட விலைகள்", publishedPriceNote: "இவை குறிப்பிட்ட வழங்குநரின் விலைகள்; ஊட்டியின் சராசரி விலை அல்ல. கிடைப்பும் இறுதிக் கட்டணமும் மாறலாம்.",
     sourceChecked: "ஆதாரப் பக்கம் சரிபார்த்த நேரம்", sourceLabel: "ஆதாரத்தைத் திறக்கவும்", referenceStarting: "தொடக்கக் கட்டணம்", referenceMenu: "பட்டியலிட்ட உணவுப் பட்டியல் விலை",

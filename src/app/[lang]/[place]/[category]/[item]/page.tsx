@@ -8,8 +8,8 @@ export default async function ItemPage({ params }: { params: Promise<{ lang: str
   const route = await params; const language = getLanguage(route.lang); const t = getMessages(language);
   const [places, snapshots, officialPrices] = await Promise.all([getPlaces(), getSnapshots(route.place, route.category), getOfficialPrices(route.place, route.category, route.item)]);
   const place = places.find((entry) => entry.slug === route.place); const snapshot = snapshots.find((row) => row.item_slug === route.item);
-  if (!place) return <SiteShell language={language} places={places}><section className="page-content"><h1>{t.placeUnavailable}</h1><Link className="back-link" href={`/?lang=${language}`}>{t.backHome}</Link></section></SiteShell>;
-  return <SiteShell language={language} places={places}>
+  if (!place) return <SiteShell language={language} places={places} selectedPlaceSlug={route.place}><section className="page-content"><h1>{t.placeUnavailable}</h1><Link className="back-link" href={`/?lang=${language}`}>{t.backHome}</Link></section></SiteShell>;
+  return <SiteShell language={language} places={places} selectedPlaceSlug={route.place}>
     <section className="page-intro"><div className="page-intro-inner"><p className="section-kicker">{place.name} · {route.category}</p><h1>{snapshot?.item_name ?? route.item.replaceAll("-", " ")}</h1><p>{snapshot ? `${snapshot.unit_label} · ${t.howBody}` : t.noRange}</p></div></section>
     <section className="page-content"><Link className="back-link" href={`/${language}/${place.slug}/${route.category}`}><ArrowLeft size={15} />{t.backHome}</Link>
       {snapshot ? <article className="item-detail-panel">
