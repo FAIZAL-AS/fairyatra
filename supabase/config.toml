@@ -16,8 +16,8 @@ sql_paths = ["./seed.sql"]
 
 [auth]
 enabled = true
-site_url = "http://localhost:3000"
-additional_redirect_urls = ["http://localhost:3000/auth/callback"]
+site_url = "https://fairyatra.vercel.app"
+additional_redirect_urls = ["http://localhost:3000/auth/callback", "https://fairyatra.vercel.app/auth/callback"]
 enable_signup = true
 
 [storage]
